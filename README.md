@@ -75,8 +75,19 @@ yasumi/
 
 `Super+Shift+B` starts a break immediately (when not already breaking).
 
+## Install
+
+Download the Arch package from the latest release:
+
+    curl -LO https://github.com/legen07/yasumi/releases/download/v1.0.0/yasumi-1.0.0-3-x86_64.pkg.tar.zst
+    sudo pacman -U yasumi-1.0.0-3-x86_64.pkg.tar.zst
+
+Or build it yourself from a checkout:
+
+    makepkg -si
+
 ## AUR
 
-    git clone https://aur.archlinux.org/yasumi.git
-    cd yasumi
-    makepkg -si
+The AUR package is not published yet (new account registration is paused),
+so use the release package above for now. The `PKGBUILD` in this repo is
+ready for it.

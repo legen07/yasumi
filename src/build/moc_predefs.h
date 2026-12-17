@@ -235,7 +235,7 @@
 #define __DEC_EVAL_METHOD__ 2
 #define __FLT32X_MAX_10_EXP__ 308
 #define __LDBL_DECIMAL_DIG__ 21
-#define __VERSION__ "16.2.1 20260810"
+#define __VERSION__ "16.2.1 20261122"
 #define __UINT64_C(c) c ## UL
 #define __cpp_unicode_characters 201411L
 #define __DEC64X_MIN__ 1E-6143D64x
