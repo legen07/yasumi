@@ -1,0 +1,19 @@
+# qmake build output
+Makefile
+*.o
+.qmake.stash
+build/
+
+# makepkg output
+pkg/
+*.pkg.tar.*
+.BUILDINFO
+.MTREE
+.PKGINFO
+
+# compiled binary
+/yasumi
+
+# generated source tarballs (makepkg drops its cached copy into src/)
+source.tar.gz
+yasumi-*.tar.gz

@@ -17,16 +17,21 @@ makedepends=(
     'qt6-declarative'
     'qt6-wayland'
 )
-source=('source.tar.gz')
-md5sums=('SKIP')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/legen07/yasumi/archive/v$pkgver.tar.gz")
+sha256sums=('e25463ee8f4a01e7c790c94e3dcc4af951d4dc6d7a7da3fa49d378167d52cda3')
+# $srcdir is the upstream src/ folder, so extract by hand in build() instead of
+# letting makepkg spill the whole tag tree over the real sources.
+noextract=("$pkgname-$pkgver.tar.gz")
 
 build() {
     cd "$srcdir"
-    mkdir -p build
-    tar xzf source.tar.gz
+    # The tag tarball carries committed build/ objects; never let make reuse them.
+    rm -rf build
+    mkdir build
+    tar xzf "$pkgname-$pkgver.tar.gz" -C build --strip-components=1
     cd build
-    qmake6 ../yasumi.pro
-    make -j$(nproc)
+    qmake6 yasumi.pro
+    make -j"$(nproc)"
 }
 
 package() {
